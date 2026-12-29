@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odonto Socius | Sessão estratégica</title>
+<meta name="description" content="Paciente novo chegando todo mês. Sem você ter que fazer tudo sozinho.">
+<style>
+:root{--noite:#0b1621;--noite2:#11202e;--osso:#f5f2ec;--tinta:#13202c;--cinza:#5b6875;--azul:#2f8fdc;--azul2:#7cc4ff;--raio:#bfe6ff;--vermelho:#d9534f;--linha:#dfe3e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--osso);line-height:1.5;-webkit-font-smoothing:antialiased}
+.dobra{min-height:100vh;display:flex;align-items:center;padding:12vh 6vw;position:relative;overflow:hidden}
+.escuro{background:var(--noite);color:#e9f1f8}
+.claro{background:var(--osso)}
+.grade{display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:center;width:100%;max-width:1180px;margin:0 auto}
+.inverte .texto{order:2}
+.rotulo{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--azul);margin-bottom:1.2rem;font-weight:600}
+.escuro .rotulo{color:var(--azul2)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,5.4vw,4.4rem)}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+h1 em,h2 em{font-style:italic;color:var(--azul);display:block}
+.escuro h1 em,.escuro h2 em{color:var(--azul2)}
+.texto p{font-size:1.15rem;margin-top:1.4rem;max-width:34rem;color:var(--cinza)}
+.escuro .texto p{color:#a9bccd}
+.botao{display:inline-block;margin-top:2.2rem;background:var(--azul);color:#fff;text-decoration:none;font-weight:600;padding:1.05rem 1.8rem;border-radius:999px;font-size:1.05rem;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(47,143,220,.35);transition:transform .2s}
+.botao:hover{transform:translateY(-2px)}
+.nota{font-size:.8rem;color:var(--cinza);margin-top:1rem;font-style:italic}
+.escuro .nota{color:#6f8597}
+.marca{position:absolute;top:2.2rem;left:6vw;font-weight:700;letter-spacing:.16em;font-size:.85rem;color:#e9f1f8}
+.marca b{color:var(--azul2)}
+.dica{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:#6f8597}
+
+/* animação ao rolar */
+.cena [data-passo]{opacity:.15;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.cena.on [data-passo]{opacity:1;transform:none}
+.cena.on [data-passo="2"]{transition-delay:.35s}.cena.on [data-passo="3"]{transition-delay:.7s}
+.cena.on [data-passo="4"]{transition-delay:1.05s}.cena.on [data-passo="5"]{transition-delay:1.4s}
+.cena.on [data-passo="6"]{transition-delay:1.75s}
+@media (prefers-reduced-motion:reduce){.cena [data-passo]{opacity:1!important;transform:none!important;transition:none!important}.raiox .varre{display:none}}
+
+/* 1 radiografia */
+.raiox{position:relative;aspect-ratio:4/5;border-radius:18px;background:radial-gradient(ellipse at 50% 40%,#1d3447 0%,#0a141d 70%);box-shadow:inset 0 0 80px rgba(0,0,0,.8),0 30px 80px rgba(0,0,0,.5);overflow:hidden;border:1px solid #1e3346}
+.raiox svg{position:absolute;inset:8%;width:84%;height:84%}
+.raiox .dente{fill:none;stroke:var(--raio);stroke-width:2.2;opacity:.85;filter:drop-shadow(0 0 8px rgba(124,196,255,.7))}
+.raiox .canal{fill:none;stroke:#5fa8dd;stroke-width:1.4;opacity:.6}
+.raiox .varre{position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(124,196,255,.12),transparent);animation:varre 4.5s ease-in-out infinite}
+@keyframes varre{0%{top:-30%}100%{top:100%}}
+.raiox .legenda{position:absolute;left:1.2rem;bottom:1rem;font:600 .72rem/1.4 ui-monospace,Consolas,monospace;color:#6fa6cf;letter-spacing:.08em}
+
+/* 2 recibos */
+.recibos{position:relative;height:430px}
+.recibo{position:absolute;width:250px;background:#fff;border-radius:6px;padding:1.2rem 1.3rem 1.5rem;box-shadow:0 12px 30px rgba(19,32,44,.14);font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:#2c3a46}
+.recibo b{display:block;font-family:system-ui,sans-serif;font-size:1.05rem;margin-bottom:.4rem;color:var(--tinta)}
+.recibo:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:10px;background:radial-gradient(circle at 6px 0,transparent 6px,#fff 6px) repeat-x;background-size:12px 10px}
+.recibo .pago{position:absolute;right:1rem;top:1rem;border:2px solid var(--vermelho);color:var(--vermelho);font:700 .72rem system-ui;padding:.15rem .5rem;border-radius:4px;transform:rotate(8deg);letter-spacing:.1em}
+.r1{left:0;top:40px;transform:rotate(-6deg)}.r2{left:230px;top:0;transform:rotate(3deg)}
+.r3{left:20px;top:220px;transform:rotate(4deg)}.r4{left:260px;top:240px;transform:rotate(-3deg)}
+.clipe{position:absolute;left:215px;top:-22px;width:34px;height:80px;border:4px solid #9aa7b3;border-radius:18px;z-index:5}
+
+/* 3 prontuário */
+.prontuario{background:#fdfcf9;color:var(--tinta);border-radius:10px;padding:2rem 2rem 1.4rem;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.prontuario h3{font:600 .78rem system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);border-bottom:2px solid var(--tinta);padding-bottom:.6rem;margin-bottom:.4rem;display:flex;justify-content:space-between}
+.linha{display:grid;grid-template-columns:7.5rem 1fr auto;gap:1rem;align-items:center;padding:.9rem 0;border-bottom:1px dashed var(--linha)}
+.linha strong{font-size:.95rem}
+.linha span{font-size:.92rem;color:#40505d}
+.assina{font-family:"Segoe Script","Brush Script MT","Comic Sans MS",cursive;color:var(--vermelho);font-size:1.05rem;transform:rotate(-4deg);white-space:nowrap}
+
+/* 4 caminho */
+.caminho{position:relative;background:var(--noite);border-radius:18px;padding:2.2rem 1.6rem 1.6rem;box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
+.trilho{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;position:relative}
+.trilho:before{content:"";position:absolute;left:8%;right:8%;top:22px;height:2px;background:linear-gradient(90deg,var(--raio),#3b5d78)}
+.parada{text-align:center;position:relative;color:#cfe3f3;font-size:.8rem}
+.parada i{display:block;width:44px;height:44px;margin:0 auto .7rem;border-radius:50%;border:2px solid var(--raio);background:#0f1f2c;box-shadow:0 0 14px rgba(124,196,255,.45)}
+.parada.carie i{border-color:var(--vermelho);background:radial-gradient(circle,#5a1d1d,#0f1f2c);box-shadow:0 0 22px rgba(217,83,79,.8)}
+.parada small{display:block;color:#7f99ad;margin-top:.25rem}
+.parada.carie small{color:#ff9d99}
+.laudo{margin-top:1.6rem;font:500 .85rem/1.5 ui-monospace,Consolas,monospace;color:#9fc3df;border-top:1px solid #23394b;padding-top:1rem}
+.laudo b{color:#ff9d99}
+
+/* 5 celular */
+.celular{width:290px;margin:0 auto;border-radius:38px;background:#05090d;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid #233646}
+.tela{border-radius:28px;background:linear-gradient(160deg,#1b3a55,#0d1b27);min-height:470px;padding:2.4rem 1rem 1rem;color:#fff}
+.hora{text-align:center;font:300 3.2rem system-ui;margin-bottom:1.6rem}
+.aviso{background:rgba(255,255,255,.13);backdrop-filter:blur(6px);border-radius:16px;padding:.8rem .9rem;margin-bottom:.7rem;font-size:.85rem}
+.aviso b{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.06em;color:#bcd6ea;margin-bottom:.25rem;font-weight:600}
+
+/* 6 plano */
+.plano{background:#fff;border-radius:10px;padding:2rem;box-shadow:0 20px 50px rgba(19,32,44,.12);border-top:6px solid var(--azul)}
+.plano h3{font:600 .78rem system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);margin-bottom:1rem}
+.item{display:grid;grid-template-columns:28px 1fr;gap:.8rem;padding:.7rem 0;border-bottom:1px solid #eef1f4}
+.item:before{content:"✓";width:26px;height:26px;border-radius:50%;background:#e6f2fc;color:var(--azul);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.item b{display:block;font-size:.98rem}
+.item span{font-size:.88rem;color:var(--cinza)}
+.voce{margin-top:1.2rem;font-family:"Segoe Script","Brush Script MT",cursive;color:var(--azul);font-size:1.25rem}
+
+/* 7 contrato */
+.contrato{background:#f8f5ee;color:var(--tinta);border-radius:6px;padding:2.4rem 2rem;box-shadow:0 30px 70px rgba(0,0,0,.45);font-family:Georgia,serif}
+.contrato h3{text-align:center;font-size:1.3rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.6rem}
+.socio{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:end;margin:1.4rem 0}
+.socio .tracejado{border-bottom:1px solid #8a8f94;height:2.2rem;display:flex;align-items:flex-end;padding-bottom:.2rem}
+.socio .tracejado em{font-family:"Segoe Script","Brush Script MT",cursive;font-size:1.3rem;color:#1d3d5c}
+.socio small{font-family:system-ui;font-size:.8rem;color:var(--cinza)}
+.cem{margin-top:1.4rem;text-align:center;font-family:system-ui;font-size:.9rem;color:var(--cinza)}
+.prova{margin-top:2rem;display:flex;gap:1rem;align-items:center;border-left:3px solid var(--azul2);padding-left:1rem;color:#cfe0ee;font-size:1rem}
+
+/* 8 ficha */
+.ficha{background:#fff;border-radius:14px;padding:2rem;box-shadow:0 24px 60px rgba(19,32,44,.14);border:1px solid var(--linha)}
+.ficha h3{font:600 .78rem system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);margin-bottom:1.2rem;display:flex;justify-content:space-between}
+.campo{margin-bottom:1rem}
+.campo label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.35rem}
+.campo input,.campo select{width:100%;padding:.8rem .9rem;border:1px solid #cfd6dd;border-radius:8px;font:inherit;font-size:1rem;background:#fbfcfd}
+.leva{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.4rem 0 .6rem}
+.leva label{display:flex;gap:.5rem;align-items:flex-start;font-size:.86rem;font-weight:500;border:1px solid #d7dee5;border-radius:8px;padding:.6rem .7rem;cursor:pointer;line-height:1.3}
+.leva input{margin-top:.15rem;accent-color:var(--azul)}
+.leva label.marcado{border-color:var(--azul);background:#eef6fd}
+.leva label.travado{opacity:.45;cursor:not-allowed}
+.mapa{font-size:.86rem;color:var(--cinza);margin-bottom:1rem}
+.ok{display:none;text-align:center;padding:2rem 0}
+.ok h4{font-family:Georgia,serif;font-size:1.8rem;margin-bottom:.6rem}
+.rodape{background:var(--noite);color:#6f8597;text-align:center;font-size:.8rem;padding:2rem 6vw}
+
+#agendar .grade{align-items:start}#agendar .texto{position:sticky;top:12vh}
+@media (max-width:860px){#agendar .texto{position:static}
+ .grade{grid-template-columns:1fr;gap:3rem}.inverte .texto{order:0}
+ .dobra{padding:14vh 7vw 10vh;min-height:auto}
+ .recibos{height:400px;max-width:420px;margin:0 auto;transform:scale(.9)}
+ .linha{grid-template-columns:1fr;gap:.2rem}
+ .trilho{grid-template-columns:1fr;gap:1.1rem}.trilho:before{display:none}
+ .parada{display:grid;grid-template-columns:44px 1fr;gap:.8rem;text-align:left;align-items:center}.parada i{margin:0}
+ .leva{grid-template-columns:1fr}
+ .raiox{max-width:360px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 PROMESSA -->
+<section class="dobra escuro cena" id="topo">
+  <div class="marca">ODONTO <b>SOCIUS</b></div>
+  <div class="grade">
+    <div class="texto">
+      <div class="rotulo">Para donos de clínica odontológica</div>
+      <h1>Paciente novo chegando todo mês.<em>Sem você ter que fazer tudo sozinho.</em></h1>
+      <a class="botao" href="#agendar">Agendar a sessão estratégica</a>
+    </div>
+    <div class="raiox" aria-hidden="true">
+      <div class="varre"></div>
+      <svg viewBox="0 0 200 250">
+        <path class="dente" d="M100 22c-18-10-44-12-58 4-14 16-12 46-4 72 6 20 8 34 10 58 2 22 6 66 20 66 12 0 12-36 18-58 4-14 8-18 14-18s10 4 14 18c6 22 6 58 18 58 14 0 18-44 20-66 2-24 4-38 10-58 8-26 10-56-4-72-14-16-40-14-58-4z"/>
+        <path class="canal" d="M76 100c2 30 0 70-4 110M124 100c-2 30 0 70 4 110"/>
+        <path class="canal" d="M70 60c20 10 40 10 60 0"/>
+      </svg>
+      <div class="legenda">AVALIAÇÃO DA CLÍNICA · Nº 001</div>
+    </div>
+  </div>
+  <div class="dica">Role para ver a avaliação</div>
+</section>
+
+<!-- 2 DOR -->
+<section class="dobra claro cena">
+  <div class="grade inverte">
+    <div class="texto">
+      <div class="rotulo">Histórico</div>
+      <h2>Você já comprou ajuda.<em>E continua fazendo tudo.</em></h2>
+      <p>Agência, curso, mentoria, IA. E ainda é você que atende, avalia, vende e cobra a secretária.</p>
+    </div>
+    <div class="recibos" aria-hidden="true">
+      <div class="clipe"></div>
+      <div class="recibo r1" data-passo="1"><span class="pago">PAGO</span><b>Agência</b>Gestão de tráfego<br>12 meses</div>
+      <div class="recibo r2" data-passo="2"><span class="pago">PAGO</span><b>Curso</b>Vendas para dentistas<br>Acesso vitalício</div>
+      <div class="recibo r3" data-passo="3"><span class="pago">PAGO</span><b>Mentoria</b>Gestão de clínica<br>6 encontros</div>
+      <div class="recibo r4" data-passo="4"><span class="pago">PAGO</span><b>IA</b>Robô de WhatsApp<br>Plano mensal</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 INIMIGO -->
+<section class="dobra escuro cena">
+  <div class="grade">
+    <div class="texto">
+      <div class="rotulo">Diagnóstico</div>
+      <h2>Cada um cuida de uma tarefa.<em>O resultado fica com você.</em></h2>
+      <p>Por isso todo mundo culpa o próximo. E você continua sobrecarregado.</p>
+    </div>
+    <div class="prontuario">
+      <h3><span>Prontuário</span><span>Quem responde?</span></h3>
+      <div class="linha" data-passo="1"><strong>Agência</strong><span>Trouxe o contato. Se não fechou, é a CRC.</span><span class="assina">não é comigo</span></div>
+      <div class="linha" data-passo="2"><strong>Produtora</strong><span>Fez o vídeo. Se não deu, é quem gravou.</span><span class="assina">não é comigo</span></div>
+      <div class="linha" data-passo="3"><strong>IA</strong><span>Agendou. Se faltou, é a secretária.</span><span class="assina">não é comigo</span></div>
+      <div class="linha" data-passo="4"><strong>Mentoria</strong><span>Ensinou. Se não deu certo, é você.</span><span class="assina">não é comigo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ONDE SOME -->
+<section class="dobra claro cena">
+  <div class="grade inverte">
+    <div class="texto">
+      <div class="rotulo">Radiografia do caminho</div>
+      <h2>O paciente não some na avaliação.<em>Some antes dela.</em></h2>
+      <p>Ele chama de noite. Ninguém responde. Quando respondem, ele já marcou em outra clínica. Ou diz “vou pensar” e ninguém volta nele.</p>
+    </div>
+    <div class="caminho" aria-label="Caminho do paciente com os pontos onde ele se perde">
+      <div class="trilho">
+        <div class="parada" data-passo="1"><i></i>Anúncio<small>chamou</small></div>
+        <div class="parada carie" data-passo="2"><i></i>WhatsApp<small>22h47, sem resposta</small></div>
+        <div class="parada carie" data-passo="3"><i></i>Agenda<small>faltou</small></div>
+        <div class="parada carie" data-passo="4"><i></i>Avaliação<small>“vou pensar”</small></div>
+        <div class="parada" data-passo="5"><i></i>Tratamento<small>?</small></div>
+      </div>
+      <div class="laudo" data-passo="6">LAUDO: <b>3 pontos de perda</b> antes do tratamento começar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 FATOR HUMANO -->
+<section class="dobra escuro cena">
+  <div class="grade">
+    <div class="texto">
+      <div class="rotulo">O que a IA faz</div>
+      <h2>Robô agenda.<em>Quem conquista é gente.</em></h2>
+      <p>A IA trabalha em cada etapa. Avisa quem chamar, quando ligar e o que lembrar na conversa. Quem fala com o paciente é sempre uma pessoa.</p>
+      <p class="nota">Mensagens ilustrativas.</p>
+    </div>
+    <div class="celular" aria-hidden="true">
+      <div class="tela">
+        <div class="hora">17:52</div>
+        <div class="aviso" data-passo="1"><b><span>SOCIUS · CRC</span><span>agora</span></b>Liga pra Maria às 18h. Ela perguntou do parcelamento e tem medo de dor.</div>
+        <div class="aviso" data-passo="2"><b><span>SOCIUS · CRC</span><span>agora</span></b>O Carlos disse “vou pensar” há 3 dias. Hoje é o dia de voltar nele.</div>
+        <div class="aviso" data-passo="3"><b><span>SOCIUS · DONO</span><span>8h</span></b>Semana: 14 avaliações marcadas. 3 faltaram. Quer ver por quê?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 OFERTA -->
+<section class="dobra claro cena">
+  <div class="grade inverte">
+    <div class="texto">
+      <div class="rotulo">Plano de tratamento</div>
+      <h2>Um time só, do anúncio até a avaliação.<em>Você avalia e trata.</em></h2>
+      <a class="botao" href="#agendar">Agendar a sessão estratégica</a>
+    </div>
+    <div class="plano">
+      <h3>Plano de tratamento da clínica</h3>
+      <div class="item" data-passo="1"><div><b>Anúncio</b><span>Para quem procura o que você faz, dentro das regras do CFO.</span></div></div>
+      <div class="item" data-passo="2"><div><b>Vídeo</b><span>A gente escreve e edita. Você só grava.</span></div></div>
+      <div class="item" data-passo="3"><div><b>Atendimento na hora</b><span>IA e o seu time respondendo, até de noite.</span></div></div>
+      <div class="item" data-passo="4"><div><b>Retorno</b><span>Quem sumiu e quem disse “vou pensar” recebem retorno.</span></div></div>
+      <div class="item" data-passo="5"><div><b>Avaliação</b><span>Roteiro para você e a CRC. Sem você virar vendedor.</span></div></div>
+      <div class="item" data-passo="6"><div><b>Números toda semana</b><span>Quantos chamaram, agendaram, vieram e começaram.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 SÓCIO -->
+<section class="dobra escuro cena">
+  <div class="grade">
+    <div class="texto">
+      <div class="rotulo">Socius é sócio em latim</div>
+      <h2>Sócio divide o resultado.<em>Não vende garantia.</em></h2>
+      <p>A gente responde por cada etapa até o olho no olho. O olho no olho é seu. E a clínica continua 100% sua.</p>
+      <div class="prova">Viemos de um grupo que já ajudou mais de 1000 clínicas odontológicas.</div>
+    </div>
+    <div class="contrato">
+      <h3>Contrato social</h3>
+      <div class="socio" data-passo="1"><small>Sócio 01</small><div class="tracejado"><em>Você</em></div><small>100%</small></div>
+      <div class="socio" data-passo="2"><small>Sócio 02</small><div class="tracejado"></div><small>0%</small></div>
+      <div class="cem" data-passo="3">Ninguém entra no seu contrato social.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 SESSÃO -->
+<section class="dobra claro" id="agendar">
+  <div class="grade">
+    <div class="texto">
+      <div class="rotulo">Sessão estratégica · online e gratuita</div>
+      <h2>Na sessão, você já sai<em>com 2 coisas prontas.</em></h2>
+      <p>Você escolhe o que levar. E todo mundo sai com o mapa de onde o paciente está se perdendo na sua clínica. Fechando com a gente ou não.</p>
+    </div>
+    <div class="ficha">
+      <form id="form" novalidate>
+        <h3><span>Ficha de agendamento</span><span>Nº 001</span></h3>
+        <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" required autocomplete="name"></div>
+        <div class="campo"><label for="whats">WhatsApp com DDD</label><input id="whats" name="whatsapp" required inputmode="tel" autocomplete="tel"></div>
+        <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        <div class="campo"><label for="funcao">Você é</label>
+          <select id="funcao" name="funcao" required><option value="">Escolha</option><option>Dono(a) ou sócio(a) da clínica</option><option>Dentista que atende sozinho(a)</option><option>Gestor(a) ou CRC</option><option>Outro</option></select></div>
+        <div class="campo"><label for="trat">Tratamento que mais quer vender</label>
+          <select id="trat" name="tratamento" required><option value="">Escolha</option><option>Implante</option><option>Protocolo</option><option>Lentes e estética</option><option>Ortodontia ou alinhadores</option><option>Harmonização</option><option>Clínica geral</option><option>Outro</option></select></div>
+        <div class="campo"><label for="novos">Pacientes novos por mês</label>
+          <select id="novos" name="pacientes_mes" required><option value="">Escolha</option><option>Até 10</option><option>De 11 a 30</option><option>De 31 a 60</option><option>Mais de 60</option><option>Não sei</option></select></div>
+        <div class="campo"><label>Escolha 2 para levar</label>
+          <div class="leva" id="leva">
+            <label><input type="checkbox" name="levar" value="Paciente oculto">Teste do paciente oculto: o print de como sua clínica atendeu</label>
+            <label><input type="checkbox" name="levar" value="Vídeo editado">1 vídeo da clínica editado</label>
+            <label><input type="checkbox" name="levar" value="Roteiros de anúncio">3 roteiros de anúncio</label>
+            <label><input type="checkbox" name="levar" value="Resgate de orçamento">Mensagem pronta para resgatar orçamento parado</label>
+            <label><input type="checkbox" name="levar" value="Roteiro vou pensar">Roteiro de resposta para o “vou pensar”</label>
+            <label><input type="checkbox" name="levar" value="Teste da IA">Teste do atendente de IA com a cara da sua clínica</label>
+          </div>
+        </div>
+        <p class="mapa">+ o mapa de onde o paciente está se perdendo.</p>
+        <button class="botao" type="submit" style="width:100%;margin-top:.4rem">Quero minha sessão</button>
+        <p class="nota">Usamos seus dados só para marcar a sessão.</p>
+      </form>
+      <div class="ok" id="ok"><h4>Ficha recebida.</h4><p>A gente te chama no WhatsApp para marcar o horário.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">Odonto Socius · As conversas e mensagens desta página são ilustrativas.</footer>
+
+<script>
+(function(){
+  var cenas=document.querySelectorAll('.cena');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.35});
+    cenas.forEach(function(c){io.observe(c)});
+  } else cenas.forEach(function(c){c.classList.add('on')});
+  var caixas=[].slice.call(document.querySelectorAll('#leva input'));
+  function atualiza(){
+    var n=caixas.filter(function(c){return c.checked}).length;
+    caixas.forEach(function(c){c.parentNode.classList.toggle('marcado',c.checked);var trava=!c.checked&&n>=2;c.disabled=trava;c.parentNode.classList.toggle('travado',trava)});
+  }
+  caixas.forEach(function(c){c.addEventListener('change',atualiza)});
+  document.getElementById('form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var f=ev.target, faltou=[].slice.call(f.querySelectorAll('[required]')).filter(function(i){return !i.value.trim()});
+    var n=caixas.filter(function(c){return c.checked}).length;
+    if(faltou.length){faltou[0].focus();return}
+    if(n!==2){alert('Escolha 2 itens para levar.');return}
+    /* ENVIO: ligar ao CRM aqui (Arthur). Hoje a página só mostra a confirmação. */
+    f.style.display='none';document.getElementById('ok').style.display='block';
+  });
+})();
+</script>
+</body>
+</html>
